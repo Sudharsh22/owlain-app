@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦉 Owlain - Your Emotional Wellness Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🦉 Owlain</h1>
+            <p class="subtitle">Your Adorable Emotional Wellness Companion</p>
+        </div>
+
+        <div class="main-layout">
+            <!-- Left Sidebar - Owlain -->
+            <div class="sidebar">
+                <div class="card owlain-section">
+                    <div class="owlain-name">Owlain 🌟</div>
+                    
+                    <div class="personality-selector">
+                        <button class="personality-btn active" onclick="changePersonality('wise')">Wise</button>
+                        <button class="personality-btn" onclick="changePersonality('playful')">Playful</button>
+                        <button class="personality-btn" onclick="changePersonality('gentle')">Gentle</button>
+                    </div>
+
+                    <div class="owlain-container">
+                        <svg class="owlain" id="owlain" viewBox="0 0 200 200" onclick="petOwlain()">
+                            <!-- Owl Body -->
+                            <ellipse class="owlain-body" cx="100" cy="130" rx="65" ry="75" fill="#8B4513"/>
+                            <circle cx="100" cy="75" r="55" fill="#A0522D"/>
+                            <path d="M65 25 L70 50 L85 45 Z" fill="#8B4513"/>
+                            <path d="M135 25 L130 50 L115 45 Z" fill="#8B4513"/>
+                            <circle cx="82" cy="70" r="22" fill="white"/>
+                            <circle cx="118" cy="70" r="22" fill="white"/>
+                            <g class="owlain-eyes">
+                                <circle class="owlain-pupils" cx="82" cy="70" r="15" fill="#2C3E50"/>
+                                <circle class="owlain-pupils" cx="118" cy="70" r="15" fill="#2C3E50"/>
+                                <circle cx="85" cy="67" r="5" fill="white"/>
+                                <circle cx="121" cy="67" r="5" fill="white"/>
+                                <circle cx="87" cy="65" r="2" fill="white"/>
+                                <circle cx="123" cy="65" r="2" fill="white"/>
+                            </g>
+                            <path d="M100 85 L92 95 L108 95 Z" fill="#FF8C00"/>
+                            <ellipse cx="65" cy="140" rx="18" ry="30" fill="#654321" opacity="0.7"/>
+                            <ellipse cx="135" cy="140" rx="18" ry="30" fill="#654321" opacity="0.7"/>
+                            <ellipse cx="100" cy="120" rx="25" ry="35" fill="#D2B48C" opacity="0.6"/>
+                            <ellipse cx="85" cy="195" rx="8" ry="12" fill="#FF8C00"/>
+                            <ellipse cx="115" cy="195" rx="8" ry="12" fill="#FF8C00"/>
+                            
+                                <path d="M100,60 C100,60 85,45 70,60 C70,75 100,90 100,90 C100,90 130,75 130,60 C115,45 100,60 100,60 Z" fill="#FF69B4"/>
+                        
+                        </svg>
+                    </div>
+
+                    <div class="mood-buttons">
+                        <button class="mood-btn mood-calm" onclick="setMood('calm')">😌 Calm</button>
+                        <button class="mood-btn mood-stressed" onclick="setMood('stressed')">😰 Stressed</button>
+                        <button class="mood-btn mood-happy" onclick="setMood('happy')">😊 Happy</button>
+                        <button class="mood-btn mood-sad" onclick="setMood('sad')">😔 Sad</button>
+                    </div>
+
+                    <div class="owlain-message" id="owlainMessage">
+                        Hello! I'm Owlain, your emotional wellness companion. How are you feeling today? 🌟
+                    </div>
+
+                    <div class="streak-indicator" id="streakIndicator">
+                        <div>Calm streak: <span id="streakCount">0</span> days 🔥</div>
+                        <div class="streak-note">Keep going! You're doing amazing! ✨</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="setReminder()">🔔 Set Reminder</button>
+                        <button class="action-btn" onclick="shareStreak()">📱 Share Streak</button>
+                        <button class="action-btn" onclick="exportData()">📊 Export Data</button>
+                    </div>
+                </div>
+
+                <!-- Weather Widget -->
+                <div class="card weather-widget">
+                    <h3>Today's Weather</h3>
+                    <div class="weather-icon" id="weatherIcon">☀️</div>
+                    <div class="weather-temp" id="weatherTemp">22°C</div>
+                    <div class="weather-desc" id="weatherDesc">Sunny and bright</div>
+                    <div class="weather-note">Perfect weather for a good mood! 🌟</div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('calendar')">📅 Calendar</button>
+                    <button class="tab" onclick="switchTab('journal')">📝 Journal</button>
+                    <button class="tab" onclick="switchTab('meditation')">🧘 Meditation</button>
+                    <button class="tab" onclick="switchTab('analytics')">📊 Analytics</button>
+                    <button class="tab" onclick="switchTab('goals')">🎯 Goals</button>
+                </div>
+
+                <!-- Calendar Tab -->
+                <div class="tab-content active" id="calendar-tab">
+                    <div class="calendar-section">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+                            <h2 id="monthYear">December 2024</h2>
+                            <button class="calendar-nav" onclick="changeMonth(1)">›</button>
+                        </div>
+                        <div class="calendar-grid" id="calendar"></div>
+                    </div>
+                </div>
+
+                <!-- Journal Tab -->
+                <div class="tab-content" id="journal-tab">
+                    <div class="card journal-section">
+                        <h3>Daily Reflection 📝</h3>
+                        <textarea class="journal-textarea" id="journalText" placeholder="How was your day? What are you grateful for? Share your thoughts with Owlain..."></textarea>
+                        <div class="journal-actions">
+                            <button class="action-btn" onclick="saveJournalEntry()">💾 Save Entry</button>
+                            <button class="action-btn" onclick="getJournalPrompt()">💡 Get Prompt</button>
+                        </div>
+                        <div id="journalEntries"></div>
+                    </div>
+                </div>
+
+                <!-- Meditation Tab -->
+                <div class="tab-content" id="meditation-tab">
+                    <div class="card meditation-timer">
+                        <h3>Guided Meditation 🧘‍♀️</h3>
+                        <div class="timer-display" id="timerDisplay">05:00</div>
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="setTimer(300)">5 min</button>
+                            <button class="timer-btn" onclick="setTimer(600)">10 min</button>
+                            <button class="timer-btn" onclick="setTimer(900)">15 min</button>
+                            <button class="timer-btn" onclick="toggleTimer()">▶️ Start</button>
+                        </div>
+                        <div class="breathing-guide" id="breathingGuide">
+                            Click start to begin your meditation journey with Owlain 🌟
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div class="tab-content" id="analytics-tab">
+                    <div class="card">
+                        <h3>Mood Analytics 📊</h3>
+                        <div class="analytics-section">
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalEntries">0</div>
+                                <div class="stat-label">Total Entries</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="happyDays">0</div>
+                                <div class="stat-label">Happy Days</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="calmDays">0</div>
+                                <div class="stat-label">Calm Days</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="longestStreak">0</div>
+                                <div class="stat-label">Longest Streak</div>
+                            </div>
+                        </div>
+                        <div class="monthly-insights">
+                            <h4>This Month's Insights 🔍</h4>
+                            <div id="monthlyInsights">Track your moods for personalized insights from Owlain!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Tab -->
+                <div class="tab-content" id="goals-tab">
+                    <div class="card goals-section">
+                        <h3>Wellness Goals 🎯</h3>
+                        <div class="goal-item">
+                            <div>
+                                <div class="goal-title">Daily Mood Check-in</div>
+                                <div class="goal-subtitle">Track your emotions daily</div>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-progress-bar" id="moodGoalProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div>
+                                <div class="goal-title">Meditation Streak</div>
+                                <div class="goal-subtitle">Meditate for 7 days straight</div>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-progress-bar" id="meditationGoalProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div>
+                                <div class="goal-title">Journal Writing</div>
+                                <div class="goal-subtitle">Write 10 journal entries</div>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-progress-bar" id="journalGoalProgress"></div>
+                            </div>
+                        </div>
+                        <button class="action-btn" onclick="addCustomGoal()">➕ Add Custom Goal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar">
+                <!-- Sleep Tracker -->
+                <div class="card sleep-tracker">
+                    <h3>Sleep Tracker 😴</h3>
+                    <div class="sleep-input">
+                        <label>Bedtime:</label>
+                        <input type="time" id="bedtime" name="bedtime" value="22:00" title="Select your bedtime">
+
+                    </div>
+                    <div class="sleep-input">
+                        <label>Wake up:</label>
+                       <label for="wakeup">Wake-up Time:</label>
+<input type="time" id="wakeup" name="wakeup" value="07:00">
+
+                    </div>
+                    <div class="sleep-input">
+                        <label>Quality (1-10):</label>
+                      <label for="sleepQuality">Sleep Quality (1–10):</label>
+<input type="number" id="sleepQuality" name="sleepQuality" min="1" max="10" value="7">
+
+                    </div>
+                    <button class="action-btn" onclick="logSleep()">💤 Log Sleep</button>
+                    <div id="sleepInsight">Good sleep helps maintain emotional balance! 🌙</div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3>Quick Actions ⚡</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="quickMeditation()">🧘 Quick Meditation (2min)</button>
+                        <button class="action-btn" onclick="gratitudePractice()">🙏 Gratitude Practice</button>
+                        <button class="action-btn" onclick="breathingExercise()">🫁 Breathing Exercise</button>
+                        <button class="action-btn" onclick="positiveAffirmation()">✨ Positive Affirmation</button>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="card">
+                    <h3>Reminders 🔔</h3>
+                    <div id="notifications">
+                        <div class="notification-placeholder">No reminders set. Click "Set Reminder" to add one!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🎵</button>
+        <button class="audio-btn" onclick="toggleNatureSounds()">🌊</button>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="export-modal" id="exportModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeExportModal()">&times;</span>
+            <h3>Export Your Data 📊</h3>
+            <p>Choose what you'd like to export:</p>
+            <div class="export-actions">
+                <button class="action-btn" onclick="exportMoodData()">📈 Mood Data (CSV)</button>
+                <button class="action-btn" onclick="exportJournalEntries()">📝 Journal Entries (PDF)</button>
+                <button class="action-btn" onclick="exportFullReport()">📋 Full Wellness Report</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
